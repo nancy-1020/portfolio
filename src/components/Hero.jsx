@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useThemeStore } from '../store/themeStore';
 import { Mail, Play, Terminal, ArrowDown } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
+import nancyImg from '../assets/nancy.jpg';
 
 export default function Hero() {
   const { toggleTerminal } = useThemeStore();
@@ -148,89 +149,128 @@ export default function Hero() {
       {/* CRT Scanline Overlay (visible in Terminal matrix theme only) */}
       <div className="crt-effects" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center sm:px-6 lg:px-8">
-        {/* Badge Ticker */}
-        <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-border bg-primary-card/50 backdrop-blur-md mb-6 animate-pulse-slow">
-          <span className="w-2 h-2 rounded-full bg-accent animate-ping"></span>
-          <span className="text-xs font-mono font-medium text-text-secondary">
-            Open for 2026 SDE Internships / Roles
-          </span>
-        </div>
-
-        {/* Title */}
-        <h1 className="text-5xl sm:text-7xl font-display font-extrabold tracking-tight mb-4">
-          Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-secondary drop-shadow">{`Nancy`}</span>
-        </h1>
-
-        {/* Role Headline */}
-        <h2 className="text-lg sm:text-2xl font-mono text-text-secondary max-w-3xl mx-auto mb-8 leading-relaxed font-semibold">
-          Software Engineer
-          <span className="mx-2 text-accent">/</span>
-          Backend Developer
-          <span className="mx-2 text-accent">/</span>
-          Python Developer
-          <span className="mx-2 text-accent">/</span>
-          Java Developer
-        </h2>
-
-        {/* Professional brief */}
-        <p className="text-base sm:text-lg text-text-muted max-w-2xl mx-auto mb-10 font-sans leading-relaxed">
-          I build high-performance, secure backend services using <span className="text-text">Spring Boot</span> and <span className="text-text">Django</span>. Specializing in relational databases, REST APIs, and scalable AWS/Docker deployments.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          <button
-            onClick={() => scrollToSection('projects')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-white font-sans font-bold hover:opacity-90 transition-all flex items-center justify-center space-x-2 shadow-glow group"
-          >
-            <span>Explore My Work</span>
-            <Play className="w-4.5 h-4.5 group-hover:translate-x-1 transition-transform" />
-          </button>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-left">
           
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-border bg-primary-card/50 backdrop-blur text-text-secondary hover:text-text hover:border-text transition-all font-sans font-bold flex items-center justify-center space-x-2"
-          >
-            <span>Get in Touch</span>
-          </button>
+          {/* Left Column: Bio & Info */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            {/* Badge Ticker */}
+            <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-border bg-primary-card/50 backdrop-blur-md mb-6 animate-pulse-slow">
+              <span className="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+              <span className="text-xs font-mono font-medium text-text-secondary">
+                Open for 2026 SDE Internships / Roles
+              </span>
+            </div>
 
-          <button
-            onClick={toggleTerminal}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-border/80 bg-primary-card/25 backdrop-blur font-mono text-xs text-text-secondary hover:text-accent hover:border-accent transition-all flex items-center justify-center space-x-2"
-          >
-            <Terminal className="w-4 h-4 text-accent" />
-            <span>Launch CLI shell</span>
-          </button>
-        </div>
+            {/* Title */}
+            <h1 className="text-4xl sm:text-6xl font-display font-extrabold tracking-tight mb-4 text-text leading-none">
+              Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-secondary drop-shadow">{`Nancy`}</span>
+            </h1>
 
-        {/* Social Badges */}
-        <div className="flex items-center justify-center space-x-6 text-text-secondary">
-          <a
-            href="https://github.com/nancy-1020"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-accent transition-colors"
-            title="GitHub"
-          >
-            <Github className="w-6 h-6" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/nancyparmar10/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-accent transition-colors"
-            title="LinkedIn"
-          >
-            <Linkedin className="w-6 h-6" />
-          </a>
-          <a
-            href="mailto:nancyparmar1006@gmail.com"
-            className="hover:text-accent transition-colors"
-            title="Email Nancy"
-          >
-            <Mail className="w-6 h-6" />
-          </a>
+            {/* Role Headline */}
+            <div className="text-sm sm:text-base font-mono text-text-secondary mb-6 leading-relaxed font-semibold flex flex-wrap gap-x-2 gap-y-1">
+              <span>Software Engineer</span>
+              <span className="text-accent">/</span>
+              <span>Backend Developer</span>
+              <span className="text-accent">/</span>
+              <span>Python Developer</span>
+              <span className="text-accent">/</span>
+              <span>Java Developer</span>
+            </div>
+
+            {/* Professional brief */}
+            <p className="text-sm sm:text-base text-text-muted mb-8 font-sans leading-relaxed max-w-xl">
+              I build high-performance, secure backend services using <span className="text-text font-medium">Spring Boot</span> and <span className="text-text font-medium">Django</span>. Specializing in relational databases, REST APIs, and scalable AWS/Docker deployments.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-8 w-full sm:w-auto">
+              <button
+                onClick={() => scrollToSection('projects')}
+                className="px-6 py-3.5 rounded-xl bg-accent text-white font-sans font-bold hover:opacity-90 transition-all flex items-center justify-center space-x-2 shadow-glow group text-xs sm:text-sm shrink-0"
+              >
+                <span>Explore My Work</span>
+                <Play className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+              
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="px-6 py-3.5 rounded-xl border border-border bg-primary-card/50 backdrop-blur text-text-secondary hover:text-text hover:border-text transition-all font-sans font-bold text-xs sm:text-sm shrink-0"
+              >
+                <span>Get in Touch</span>
+              </button>
+
+              <button
+                onClick={toggleTerminal}
+                className="px-5 py-3.5 rounded-xl border border-border/80 bg-primary-card/25 backdrop-blur font-mono text-[10px] sm:text-xs text-text-secondary hover:text-accent hover:border-accent transition-all flex items-center justify-center space-x-2 shrink-0"
+              >
+                <Terminal className="w-3.5 h-3.5 text-accent" />
+                <span>Launch CLI shell</span>
+              </button>
+            </div>
+
+            {/* Social Badges */}
+            <div className="flex items-center space-x-5 text-text-secondary">
+              <a
+                href="https://github.com/nancy-1020"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent transition-colors"
+                title="GitHub"
+              >
+                <Github className="w-5.5 h-5.5" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/nancyparmar10/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent transition-colors"
+                title="LinkedIn"
+              >
+                <Linkedin className="w-5.5 h-5.5" />
+              </a>
+              <a
+                href="mailto:nancyparmar1006@gmail.com"
+                className="hover:text-accent transition-colors"
+                title="Email Nancy"
+              >
+                <Mail className="w-5.5 h-5.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Nancy's Portrait */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end w-full mt-6 lg:mt-0">
+            <div className="relative group max-w-[320px] w-full aspect-[4/5] rounded-3xl overflow-hidden glass-panel border border-border shadow-2xl p-3">
+              
+              {/* Background Glow */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-accent to-accent-secondary rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200" />
+              
+              {/* Cyberpunk corner brackets */}
+              <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-accent/70 pointer-events-none" />
+              <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-accent/70 pointer-events-none" />
+              <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-accent/70 pointer-events-none" />
+              <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-accent/70 pointer-events-none" />
+
+              {/* Glowing Scanline overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/5 to-transparent -translate-y-full group-hover:translate-y-full transition-transform duration-[2.5s] ease-in-out pointer-events-none" />
+              
+              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-primary-card">
+                <img 
+                  src={nancyImg}
+                  alt="Nancy" 
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
+                
+                {/* Asymmetric Overlay badge */}
+                <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-black/75 border border-[#00ff41]/20 font-mono text-[9px] text-[#00ff41] backdrop-blur-sm flex items-center space-x-1.5 select-none z-10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00ff41] animate-pulse"></span>
+                  <span>STATUS: ACTIVE // GURUGRAM, IN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
